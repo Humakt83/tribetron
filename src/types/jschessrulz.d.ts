@@ -2,6 +2,10 @@
 // This ambient declaration describes the API as used by the legacy code.
 declare module 'jschessrulz' {
   export interface Move {
+    position: Position;
+    originalPosition: Position;
+    boardAfterMove: number[][];
+    effect(): void;
     [key: string]: unknown;
   }
 
@@ -14,6 +18,10 @@ declare module 'jschessrulz' {
 
   export class Chess {
     constructor();
+    board: number[][];
+    aiTurn: boolean;
+    madeMoves: Move[];
+    setAllowedMoves(): void;
     turnOfWhite: boolean;
     pawnIsLeveled: boolean;
     allowedMoves: Move[];
