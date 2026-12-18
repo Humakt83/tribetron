@@ -37,3 +37,9 @@ The player is built through the services rather than played through the UI, beca
 `spec/savefixturespec.js` reads the file (served by karma through the `spec/fixtures/*.json` pattern in `karma.conf.js`), puts the two strings into `localStorage`, calls `LoadGame.load` and checks the restored player, roster health, campaign and the `/game?loaded=1` route. `tools/smoke-spec.js` also loads this save through the Load Game button to reach each campaign scenario.
 
 Captured with Angular 1.8.3 in the bundle. The output does not depend on the Angular version (it is `JSON.stringify` output), and the specs also pass with Angular 1.3.20.
+
+## Schema version (new build)
+
+The Svelte/TypeScript build (`src/lib/saveload.ts`) keeps the two `localStorage` keys unchanged and embeds a top-level `saveVersion` field (currently `2`, `CURRENT_SAVE_VERSION`) in both JSON payloads. A save without the field is version 1, the format of this fixture. `load()` validates both payloads with zod (`savedPlayerSchema`, `savedCampaignSchema` in `src/lib/schemas.ts`, extra legacy fields are ignored), accepts versions 1 and 2, and throws an `Error` for newer versions, corrupt JSON, missing keys or wrong shapes.
+
+`src/lib/saveload.test.ts` loads `spec/fixtures/save-v1.json` through `load()` and checks the player, roster health and campaign position, and also covers the save/load round trip, the saved keys and version, and the error cases.
