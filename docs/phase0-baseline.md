@@ -4,7 +4,7 @@ Recorded on the `phase0-safety-net-v2` branch, starting from commit `81987a2` ("
 
 ## Result
 
-The 8 existing spec files run in headless Chromium through a new runner (`karma.chrome.conf.js`). **83 of 83 specs pass, 0 fail.**
+The 8 existing spec files (83 specs) run in headless Chromium through a new runner (`karma.chrome.conf.js`) and all pass. FEAT-002 added coverage for the game turn queue, `Campaign`, `SaveGame`/`LoadGame` and the chess AI. **128 of 128 specs pass, 0 fail.**
 
 | Spec file | `it` blocks |
 | --- | --- |
@@ -12,15 +12,18 @@ The 8 existing spec files run in headless Chromium through a new runner (`karma.
 | spec/aispec.js | 5 |
 | spec/areaspec.js | 7 |
 | spec/botspec.js | 38 |
-| spec/gamehandlerspec.js | 6 |
+| spec/gamehandlerspec.js | 18 (was 6) |
 | spec/lootspec.js | 6 |
 | spec/playerspec.js | 4 |
 | spec/trapspec.js | 7 |
-| **Total** | **83** |
+| spec/campaignspec.js | 11 (new) |
+| spec/saveloadspec.js | 10 (new) |
+| spec/chessaispec.js | 12 (new) |
+| **Total** | **128** (83 before FEAT-002) |
 
 Karma output: `Chrome Headless 151.0.7922.10 (Linux 0.0.0): Executed 83 of 83 SUCCESS`, `TOTAL: 83 SUCCESS`.
 
-No spec files or app code were changed to get this run.
+No existing spec files or app code were changed to get the 83-spec run. The new specs were checked by temporarily breaking `GameState.isOver`, `Campaign.advanceCampaign` and `SaveGame.save` (`localStorage.clear()`); each change made specs fail, and the app files were restored.
 
 ## How to reproduce
 
