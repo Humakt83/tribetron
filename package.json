@@ -38,6 +38,7 @@
     "bootstrap": "^3.4.1",
     "font-awesome": "^4.7.0",
     "jschessrulz": "^1.1.3",
-    "pathfinding": "^0.4.18"
+    "pathfinding": "^0.4.18",
+    "zod": "^4.6.7"
   }
 }
