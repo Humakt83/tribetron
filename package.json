@@ -5,7 +5,8 @@
   "main": "gulpfile.js",
   "scripts": {
     "start": "gulp serve",
-    "test": "gulp test"
+    "test": "gulp test",
+    "test:chrome": "node tools/build-bundle.js && karma start karma.chrome.conf.js"
   },
   "author": "Humakt83",
   "license": "ISC",
