@@ -21,7 +21,7 @@ body
     width: 100%
     height: 100%
     content: ""
-    background: url(img/title.png) no-repeat 0 0
+    background: url(/img/title.png) no-repeat 0 0
     background-size: 100%
     display: block
 
@@ -205,7 +205,7 @@ p.detail
   -moz-transform: scale(1.75)
   transform-origin: 0 0
   -moz-transform-origin: 0 0
-  background: url(img/player.png)
+  background: url(/img/player.png)
   width: 100%
   height: 100%
   content: ""
@@ -218,14 +218,14 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
 @each $bot in $botlist
   $multiplier: index($botlist, $bot) * -200
   .#{$bot}:before
-    background: url(img/bots.png) no-repeat
+    background: url(/img/bots.png) no-repeat
     background-position: #{200 + $multiplier}px 0
     width: 100px
     height: 100px
     content: ""
     display: block
   .#{$bot}_enemy:before
-    background: url(img/bots.png) no-repeat
+    background: url(/img/bots.png) no-repeat
     background-position: #{100 + $multiplier}px 0
     width: 100px
     height: 100px
@@ -233,7 +233,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
     display: block
 
 .unknown:before
-  background: url(img/unknown.png)
+  background: url(/img/unknown.png)
   width: 100%
   height: 100%
   content: ""
@@ -252,7 +252,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
   position: absolute
   top: 1px
   left: 1px
-  background: url(img/broken.png)
+  background: url(/img/broken.png)
   width: 50px
   height: 50px
   z-index: 150
@@ -262,7 +262,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
   position: absolute
   top: 1px
   left: 1px
-  background: url(img/stunned.png)
+  background: url(/img/stunned.png)
   width: 50px
   height: 50px
   z-index: 150
@@ -275,7 +275,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
   left: 1px
 
 .plasma-pool:before
-  background: url(img/plasma.png)
+  background: url(/img/plasma.png)
   width: 100%
   height: 100%
   content: ""
@@ -283,7 +283,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
   display: block
 
 .mine:before
-  background: url(img/mine.png)
+  background: url(/img/mine.png)
   width: 100%
   height: 100%
   content: ""
@@ -291,7 +291,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
   display: block
 
 .stun-mine:before
-  background: url(img/stunmine.png)
+  background: url(/img/stunmine.png)
   width: 100%
   height: 100%
   content: ""
@@ -306,7 +306,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
   left: 1px
 
 .treasure:before
-  background: url(img/treasure.png)
+  background: url(/img/treasure.png)
   width: 100%
   height: 100%
   content: ""
@@ -314,7 +314,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
   display: block
 
 .money:before
-  background: url(img/money.png)
+  background: url(/img/money.png)
   width: 100%
   height: 100%
   content: ""
@@ -322,7 +322,7 @@ $botlist: atomitum bomb box cannon cannoneer colossus crate destructor disablor 
   display: block
 
 .toolkit:before
-  background: url(img/toolkit.png)
+  background: url(/img/toolkit.png)
   width: 100%
   height: 100%
   content: ""
