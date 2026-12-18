@@ -1,5 +1,5 @@
-import { add } from '../battlelog';
-import type { AreaMap, Scheduler } from '../area';
+import { add } from '../battlelog.svelte';
+import type { AreaMap, Scheduler } from '../area.svelte';
 import { getGameSpeed } from '../settings';
 import type { Robot as RobotInterface, RobotType, Team } from '../types';
 
@@ -7,17 +7,19 @@ const defaultScheduler: Scheduler = (callback, delayMs) => {
   setTimeout(callback, delayMs);
 };
 
-/** A robot on the battle field. Timed animation flags are cleared through the injected scheduler. */
+/**
+ * A robot on the battle field. Mutable fields are $state so templates update on change.
+ * Timed animation flags are cleared through the injected scheduler. */
 export class Robot implements RobotInterface {
-  stunned = 0;
+  stunned = $state(0);
   typeName: string;
-  destroyed = false;
-  currentHealth: number;
-  damaged = 0;
-  shield = 0;
-  myTurn = false;
-  beingHealed = false;
-  hacked?: boolean;
+  destroyed = $state(false);
+  currentHealth = $state(0);
+  damaged = $state(0);
+  shield = $state(0);
+  myTurn = $state(false);
+  beingHealed = $state(false);
+  hacked = $state<boolean | undefined>();
   team!: Team;
 
   constructor(
@@ -92,6 +94,14 @@ export class Robot implements RobotInterface {
     this.afterAnimationDelay(() => {
       this.beingHealed = false;
     });
+  }
+
+  /**
+   * $state fields live behind prototype accessors, so JSON.stringify would skip them.
+   * Saves only need the type and health (see PlayerSave in player.ts).
+   */
+  toJSON(): { typeName: string; currentHealth: number } {
+    return { typeName: this.typeName, currentHealth: this.currentHealth };
   }
 
   isInjured(): boolean {

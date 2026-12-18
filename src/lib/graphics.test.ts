@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Area } from './area';
+import { Area } from './area.svelte';
 import { createGraphics } from './graphics';
 import { getGameSpeed } from './settings';
 

@@ -1,4 +1,4 @@
-import { add } from '../battlelog';
+import { add } from '../battlelog.svelte';
 import type { RobotType } from '../types';
 
 export class Crate implements RobotType {

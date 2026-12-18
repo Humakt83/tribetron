@@ -1,5 +1,5 @@
-import type { Scheduler } from '../area';
-import { getGameState } from '../game';
+import type { Scheduler } from '../area.svelte';
+import { getGameState } from '../game.svelte';
 import type { Robot as RobotInterface, RobotFactory, RobotType } from '../types';
 import { Bomb } from './bomb';
 import { Box } from './box';
@@ -28,7 +28,7 @@ import { Psycho } from './psycho';
 import { PsychoMedic } from './psychomedic';
 import { Quicko } from './quicko';
 import { Radiator } from './radiator';
-import { Robot } from './robot';
+import { Robot } from './robot.svelte';
 import type { GameStateQueue, RobotDeps, RobotTypeConstructor } from './robottype';
 import { Sniper } from './sniper';
 import { Spike } from './spike';

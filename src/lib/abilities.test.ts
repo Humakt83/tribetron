@@ -8,7 +8,7 @@ import {
   reset,
   wouldAttackDestroyBot,
 } from './abilities';
-import { createCoord, createMap } from './area';
+import { createCoord, createMap } from './area.svelte';
 import { fakeRobot } from './testdoubles';
 
 describe('Testing abilities', () => {

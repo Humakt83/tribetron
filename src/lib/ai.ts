@@ -1,5 +1,5 @@
 import { getAbilityByName, wouldAttackDestroyBot } from './abilities';
-import type { AreaMap } from './area';
+import type { AreaMap } from './area.svelte';
 import type { Team } from './types';
 
 const imgPrefix = 'img/';

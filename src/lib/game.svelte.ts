@@ -1,4 +1,4 @@
-import { add } from './battlelog';
+import { add } from './battlelog.svelte';
 import type { Robot, Team } from './types';
 
 function buildRobotQueue(teams: Team[]): Robot[] {
@@ -14,9 +14,9 @@ function buildRobotQueue(teams: Team[]): Robot[] {
 }
 
 export class GameState {
-  robotQueue: Robot[];
-  robotTurn = 0;
-  round = 1;
+  robotQueue = $state.raw<Robot[]>([]);
+  robotTurn = $state(0);
+  round = $state(1);
 
   constructor(
     public teams: Team[],
@@ -54,7 +54,7 @@ export class GameState {
   }
 
   addBotToQueue(bot: Robot): void {
-    this.robotQueue.unshift(bot);
+    this.robotQueue = [bot, ...this.robotQueue];
     this.robotTurn += 1;
   }
 
@@ -63,7 +63,7 @@ export class GameState {
     if (index <= this.robotTurn && index > -1) {
       this.robotTurn -= 1;
     }
-    this.robotQueue.splice(index, 1);
+    this.robotQueue = this.robotQueue.filter((_, i) => i !== index);
   }
 
   getWinner(): Team | undefined {

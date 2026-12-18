@@ -1,4 +1,4 @@
-import type { Area, AreaMap } from '../area';
+import type { Area, AreaMap } from '../area.svelte';
 import type { Robot, RobotType } from '../types';
 import type { GraphicsUtil } from './graphics';
 

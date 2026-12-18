@@ -1,4 +1,4 @@
-import type { Area } from './area';
+import type { Area } from './area.svelte';
 import { getGameSpeed } from './settings';
 import type { GraphicsUtil } from './robots/graphics';
 

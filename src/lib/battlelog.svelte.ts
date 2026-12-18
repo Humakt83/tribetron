@@ -1,5 +1,5 @@
 export class BattleLog {
-  log: string[] = [];
+  log = $state<string[]>([]);
 
   add(message: string): void {
     this.log.unshift(message + '\n');

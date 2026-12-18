@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createOpponent, getOpponentByName, getOpponents } from './ai';
 import { getAbilityByName, reset } from './abilities';
-import { createCoord, createMap } from './area';
+import { createCoord, createMap } from './area.svelte';
 import { fakeRobot } from './testdoubles';
 import type { Team } from './types';
 

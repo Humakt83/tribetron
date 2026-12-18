@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createArea, createCoord, createMap } from './area';
+import { createArea, createCoord, createMap } from './area.svelte';
 import { createTrap, Mine } from './trap';
 import { fakeRobot } from './testdoubles';
 

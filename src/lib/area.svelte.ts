@@ -29,12 +29,12 @@ function isDefined<T>(value: T | null | undefined): value is T {
 }
 
 export class Area {
-  robot: Robot | null = null;
-  trap: Trap | null = null;
-  loot: unknown = null;
-  explosion = false;
-  bigExplosion = false;
-  nuke: boolean | undefined = false;
+  robot = $state.raw<Robot | null>(null);
+  trap = $state.raw<Trap | null>(null);
+  loot = $state.raw<unknown>(null);
+  explosion = $state(false);
+  bigExplosion = $state(false);
+  nuke = $state<boolean | undefined>(false);
 
   constructor(
     public xCoord: number,

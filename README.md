@@ -23,3 +23,7 @@ Static assets (images, level JSON, music) live in `public/`.
 ## Legacy code
 
 The original AngularJS 1.x game is kept in `app/` (`js`, `partials`, `index.html`) and `spec/` as reference for the port to Svelte. It is no longer built, type checked, linted or tested. The notes in `docs/` from Phase 0 refer to the removed gulp/karma tooling.
+
+## Architecture decisions
+
+- [ADR 0001: State and reactivity](docs/adr/0001-state-and-reactivity.md)

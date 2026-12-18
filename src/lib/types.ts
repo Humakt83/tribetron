@@ -1,4 +1,4 @@
-import type { AreaMap } from './area';
+import type { AreaMap } from './area.svelte';
 import type { Scenario, CampaignData } from './schemas';
 
 export type { Scenario, CampaignData };

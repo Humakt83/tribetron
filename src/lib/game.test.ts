@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createGameState, getGameState, type GameState } from './game';
+import { createGameState, getGameState, type GameState } from './game.svelte';
 import { Team } from './team';
 import { fakeRobot } from './testdoubles';
 import type { Robot } from './types';

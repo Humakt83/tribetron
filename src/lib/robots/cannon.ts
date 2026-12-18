@@ -1,5 +1,5 @@
-import { add } from '../battlelog';
-import type { Area, AreaMap } from '../area';
+import { add } from '../battlelog.svelte';
+import type { Area, AreaMap } from '../area.svelte';
 import type { Robot, RobotType, Team } from '../types';
 import { findLiveBotAreasInBlast, locate, moveToClosestReachableOpponent } from './robottype';
 

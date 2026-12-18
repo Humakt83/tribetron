@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { add, getLog } from './battlelog';
+import { add, getLog } from './battlelog.svelte';
 
 describe('battlelog', () => {
   beforeEach(() => getLog().reset());

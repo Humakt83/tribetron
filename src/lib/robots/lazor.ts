@@ -1,5 +1,5 @@
-import { add } from '../battlelog';
-import { createArea, type Area, type AreaMap } from '../area';
+import { add } from '../battlelog.svelte';
+import { createArea, type Area, type AreaMap } from '../area.svelte';
 import type { Robot, RobotType, Team } from '../types';
 import { locate, type RobotDeps } from './robottype';
 

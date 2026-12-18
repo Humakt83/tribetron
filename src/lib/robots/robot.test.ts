@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createCoord, createMap, type AreaMap } from '../area';
-import { getLog } from '../battlelog';
-import { createGameState } from '../game';
+import { createCoord, createMap, type AreaMap } from '../area.svelte';
+import { getLog } from '../battlelog.svelte';
+import { createGameState } from '../game.svelte';
 import { createTeam } from '../team';
 import type { Robot } from '../types';
 import type { GraphicsUtil } from './graphics';
@@ -425,5 +425,14 @@ describe('Testing bots', () => {
       expect(enemyTeam.robots).not.toContain(enemy);
       expect(hackram.team.robots).toContain(enemy);
     });
+  });
+});
+
+describe('Robot serialization', () => {
+  it('JSON output includes $state-backed health', () => {
+    const registry = createRobotRegistry({ graphics: { drawLazer: vi.fn() }, scheduler: () => undefined });
+    const bot = registry.createRobotUsingTypeName('box');
+    bot.receiveDamage('test', 1);
+    expect(JSON.parse(JSON.stringify(bot))).toEqual({ typeName: 'box', currentHealth: bot.type.maxHealth - 1 });
   });
 });
