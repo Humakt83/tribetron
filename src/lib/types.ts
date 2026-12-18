@@ -1,16 +1,34 @@
+import type { AreaMap } from './area';
 import type { Scenario, CampaignData } from './schemas';
 
 export type { Scenario, CampaignData };
 
-/** Minimal robot type data that Team and Player rely on. */
+/** Data and behaviour of one kind of robot. Concrete types live in src/lib/robots. */
 export interface RobotType {
   typeName: string;
   maxHealth: number;
-  meleeDamage: number;
-  [key: string]: unknown;
+  takeTurn(bot: Robot, map: AreaMap, team: Team): void;
+  description?: string;
+  intelligence?: string;
+  levelRequirement?: number;
+  price?: number;
+  meleeDamage?: number;
+  rangedDamage?: number;
+  range?: number;
+  heal?: number;
+  radiationDamage?: number;
+  explosiveDamage?: number;
+  turnsToExplode?: number;
+  lifeSpan?: number;
+  cannotBeTeleported?: boolean;
+  unplaceable?: boolean;
+  destroyEffect?(bot: Robot, map: AreaMap, team: Team): void;
+  receiveDamageEffect?(sourceBot: Robot, damage: number, map: AreaMap | undefined, melee?: boolean): void;
+  /** Called when a stunned robot skips its turn (Multiplicator ages while stunned). Returns true while alive. */
+  reduceLifeSpan?(bot: Robot, map: AreaMap, team: Team): boolean;
 }
 
-/** Minimal robot surface that the leaf services rely on. The full Robot is ported later. */
+/** Robot surface that robot types, Team, Player and abilities rely on. */
 export interface Robot {
   type: RobotType;
   destroyed: boolean;
@@ -18,10 +36,12 @@ export interface Robot {
   team: Team;
   shield: number;
   stunned: number;
+  hacked?: boolean;
   isInjured(): boolean;
   setTeam(team: Team): void;
+  takeTurn(map: AreaMap): void;
   receiveHealing(source: string, amount: number): void;
-  receiveDamage(source: string, damage: number, map?: unknown): void;
+  receiveDamage(source: string, damage: number, map?: unknown, sourceBot?: Robot, melee?: boolean): void;
   stun(turns: number): void;
   resetHealth(): void;
 }

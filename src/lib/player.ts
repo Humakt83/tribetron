@@ -40,7 +40,7 @@ export class Player implements PlayerInterface {
     this.level += 1;
     this.avatar.type.maxHealth += 5;
     this.avatar.resetHealth();
-    this.avatar.type.meleeDamage += 2;
+    this.avatar.type.meleeDamage = (this.avatar.type.meleeDamage ?? 0) + 2;
     if (this.level > 2) this.tactics = true;
   }
 }

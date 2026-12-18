@@ -3,7 +3,7 @@ import type { Robot, RobotFactory, RobotType, Team } from './types';
 
 export function fakeRobot(type: Partial<RobotType> = {}): Robot {
   const robot: Robot = {
-    type: { typeName: 'fake', maxHealth: 10, meleeDamage: 1, ...type },
+    type: { typeName: 'fake', maxHealth: 10, meleeDamage: 1, takeTurn: () => undefined, ...type },
     destroyed: false,
     currentHealth: type.maxHealth ?? 10,
     team: undefined as unknown as Team,
@@ -13,6 +13,7 @@ export function fakeRobot(type: Partial<RobotType> = {}): Robot {
     setTeam: vi.fn((team: Team) => {
       robot.team = team;
     }),
+    takeTurn: vi.fn(),
     stun: vi.fn((turns: number) => {
       robot.stunned += turns;
     }),
