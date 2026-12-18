@@ -4,7 +4,7 @@ Recorded on the `phase0-safety-net-v2` branch, starting from commit `81987a2` ("
 
 ## Result
 
-The 8 existing spec files (83 specs) run in headless Chromium through a new runner (`karma.chrome.conf.js`) and all pass. FEAT-002 added coverage for the game turn queue, `Campaign`, `SaveGame`/`LoadGame` and the chess AI. **128 of 128 specs pass, 0 fail.**
+The 8 existing spec files (83 specs) run in headless Chromium through a new runner (`karma.chrome.conf.js`) and all pass. FEAT-002 added coverage for the game turn queue, `Campaign`, `SaveGame`/`LoadGame` and the chess AI. FEAT-003 added `spec/savefixturespec.js` (6 specs, see `docs/save-fixture.md`). **134 of 134 specs pass, 0 fail**, both with Angular 1.8.3 (what a fresh `npm install` resolves) and with Angular 1.3.20.
 
 | Spec file | `it` blocks |
 | --- | --- |
@@ -19,7 +19,8 @@ The 8 existing spec files (83 specs) run in headless Chromium through a new runn
 | spec/campaignspec.js | 11 (new) |
 | spec/saveloadspec.js | 10 (new) |
 | spec/chessaispec.js | 12 (new) |
-| **Total** | **128** (83 before FEAT-002) |
+| spec/savefixturespec.js | 6 (new) |
+| **Total** | **134** (83 before FEAT-002, 128 before FEAT-003) |
 
 Karma output: `Chrome Headless 151.0.7922.10 (Linux 0.0.0): Executed 83 of 83 SUCCESS`, `TOTAL: 83 SUCCESS`.
 
@@ -75,3 +76,13 @@ These were tried and failed:
 - **`npm test` (`gulp test`)** cannot work here even if the bundle built. `karma.conf.js` launches Firefox, and Firefox is not installed. The PhantomJS alternative does not install either (see above).
 
 `gulpfile.js`, `karma.conf.js`, and the `test` script are unchanged. The legacy path still works for anyone who has an environment that can install it.
+
+## Angular version matters for the app, not for the specs
+
+The app calls `$http(...).success(...)` (for example `Campaign.getScenario(...).success` in `app/js/controllers/gamecontroller.js`). AngularJS 1.6 removed `.success`, so with the 1.8.3 that a fresh install resolves to, the `/game` screen throws and renders unreplaced `{{ }}` placeholders. The unit specs do not reach that code, which is why they pass on both versions. The headless smoke run (`npm run test:smoke`, 11 checks, see `docs/smoke-checklist.md`) passes on Angular 1.3.20 and fails on 1.8.3 for every check that reaches `/game`. Treat Angular 1.3.x as the real baseline for behaviour. Run `npm install --no-save angular@1.3.20 angular-animate@1.3.20 angular-route@1.3.20 angular-mocks@1.3.20` before `npm run test:smoke`.
+
+## Smoke run and fixture tooling
+
+- `npm run test:smoke` builds the bundle, copies the static files into `dist/` (`tools/prepare-smoke-dist.js`) and runs `tools/smoke-spec.js` in headless Chrome. Result: 11 of 11 pass on Angular 1.3.20.
+- `tools/capture-save-fixture.js` regenerates `spec/fixtures/save-v1.json` with the real `SaveGame` (see `docs/save-fixture.md`).
+- `karma.conf.js` now also serves `spec/fixtures/*.json` (`included: false`), so `spec/savefixturespec.js` can read the captured file.

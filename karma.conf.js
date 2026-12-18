@@ -17,6 +17,7 @@ module.exports = function(config) {
     files: [
 	  'dist/bundle.js',
 	  'node_modules/angular-mocks/angular-mocks.js',
+      { pattern: 'spec/fixtures/*.json', included: false },
       'spec**/*spec.js'
     ],
 

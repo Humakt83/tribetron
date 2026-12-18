@@ -6,7 +6,8 @@
   "scripts": {
     "start": "gulp serve",
     "test": "gulp test",
-    "test:chrome": "node tools/build-bundle.js && karma start karma.chrome.conf.js"
+    "test:chrome": "node tools/build-bundle.js && karma start karma.chrome.conf.js",
+    "test:smoke": "node tools/build-bundle.js && node tools/prepare-smoke-dist.js && karma start tools/smoke.conf.js"
   },
   "author": "Humakt83",
   "license": "ISC",
