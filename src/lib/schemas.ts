@@ -68,3 +68,24 @@ export const scenarioSchema = z.preprocess(
 
 export type CampaignData = z.infer<typeof campaignSchema>;
 export type Scenario = z.infer<typeof scenarioSchema>;
+
+/** Saves written by the old build have no saveVersion field (treated as version 1). Extra legacy fields are ignored. */
+export const savedPlayerSchema = z.object({
+  saveVersion: z.number().int().optional(),
+  name: z.string(),
+  money: z.number(),
+  level: z.number(),
+  team: z.object({
+    name: z.string(),
+    robots: z.array(z.object({ typeName: z.string(), currentHealth: z.number() })),
+  }),
+});
+
+export const savedCampaignSchema = z.object({
+  saveVersion: z.number().int().optional(),
+  scenarios: z.array(z.string()),
+  currentScenario: z.string(),
+});
+
+export type SavedPlayerData = z.infer<typeof savedPlayerSchema>;
+export type SavedCampaignData = z.infer<typeof savedCampaignSchema>;
