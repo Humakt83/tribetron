@@ -1,13 +1,21 @@
 import { vi } from 'vitest';
-import type { Robot, RobotFactory, RobotType } from './types';
+import type { Robot, RobotFactory, RobotType, Team } from './types';
 
 export function fakeRobot(type: Partial<RobotType> = {}): Robot {
   const robot: Robot = {
     type: { typeName: 'fake', maxHealth: 10, meleeDamage: 1, ...type },
     destroyed: false,
     currentHealth: type.maxHealth ?? 10,
-    setTeam: vi.fn(),
-    stun: vi.fn(),
+    team: undefined as unknown as Team,
+    shield: 0,
+    stunned: 0,
+    isInjured: () => robot.currentHealth < robot.type.maxHealth,
+    setTeam: vi.fn((team: Team) => {
+      robot.team = team;
+    }),
+    stun: vi.fn((turns: number) => {
+      robot.stunned += turns;
+    }),
     receiveDamage: vi.fn((_source: string, damage: number) => {
       robot.currentHealth -= damage;
     }),

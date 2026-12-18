@@ -15,6 +15,10 @@ export interface Robot {
   type: RobotType;
   destroyed: boolean;
   currentHealth: number;
+  team: Team;
+  shield: number;
+  stunned: number;
+  isInjured(): boolean;
   setTeam(team: Team): void;
   receiveHealing(source: string, amount: number): void;
   receiveDamage(source: string, damage: number, map?: unknown): void;
